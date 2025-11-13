@@ -12,6 +12,7 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.Blob;
 using Content.Goobstation.Server.Changeling.GameTicking.Rules;
 using Content.Goobstation.Server.Devil.GameTicking.Rules;
+using Content.Goobstation.Server.GrandTheftStation.Rules;
 using Content.Goobstation.Server.Shadowling.Rules;
 using Content.Server.Administration.Managers;
 using Content.Server.Antag;
@@ -99,6 +100,21 @@ public sealed partial class GoobAdminVerbSystem
             Message = Loc.GetString("admin-verb-make-shadowling"),
         };
         args.Verbs.Add(shadowling);
+
+        // Vanis Antag
+        Verb grandTheftOperative = new()
+        {
+            Text = Loc.GetString("admin-verb-text-make-grand-theft-operative"),
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/job_icons.rsi"), "Syndicate"),
+            Act = () =>
+            {
+                _antag.ForceMakeAntag<GrandTheftStationRulesComponent>(targetPlayer, "GrandTheftOperative");
+            },
+            Impact = LogImpact.High,
+            Message = Loc.GetString("admin-verb-text-make-grand-theft-operative"),
+        };
+        args.Verbs.Add(grandTheftOperative);
     }
 
     public bool AntagVerbAllowed(GetVerbsEvent<Verb> args, [NotNullWhen(true)] out ICommonSession? target)

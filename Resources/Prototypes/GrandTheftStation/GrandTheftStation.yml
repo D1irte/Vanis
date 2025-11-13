@@ -1,0 +1,46 @@
+- type: startingGear
+  id: GrandTheftStationDefaultLoadout
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOperative
+    back: ClothingBackpackDuffelSyndicate
+    mask: ClothingMaskGasSyndicate
+    eyes: ClothingEyesNightVisionGogglesNukie # Goobstation
+    ears: ClothingHeadsetAltSyndicate
+    gloves: ClothingHandsGlovesCombat
+    #outerClothing: ClothingOuterHardsuitSyndie # goobstation - duke nukies
+    shoes: ClothingShoesBootsCombatFilled
+    id: SyndiPDANukie # Goobstation
+    pocket2: PlushieCarp
+    belt: ClothingBeltMilitaryWebbing
+  storage:
+    back:
+    - WeaponPistolViper
+    - PinpointerSyndicateNuclear
+    - DeathAcidifierImplanter
+
+- type: entity
+  parent: BaseGameRule
+  id: Shadowling
+  components:
+  - type: ShadowlingRule
+  - type: GameRule
+    minPlayers: 30
+  - type: AntagSelection
+    definitions:
+    - prefRoles: [ Shadowling ]
+      max: 2
+      playerRatio: 30
+      chaosScore: 200
+      jobBlacklist: [ Chaplain ] # GOOBSTATION
+      blacklist:
+        components:
+        - CommandStaff
+      lateJoinAdditional: true
+      mindRoles:
+      - MindRoleShadowling
+  - type: AntagObjectives
+    objectives:
+    - ShadowlingAscendObjective
+  - type: Tag
+    tags:
+      - RoundstartAntag
